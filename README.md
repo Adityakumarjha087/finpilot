@@ -77,28 +77,41 @@ transaction with `finpilot.user_id` bound -> chart suggestion + summary.
 
 ## Screenshots
 
-Captured from the running Docker stack with synthetic demo data (`node scripts/screenshots.mjs`).
+Captured from the live deployment with the synthetic demo account (light theme unless noted).
 
-![Dashboard](docs/screenshots/dashboard.png)
-*Dashboard: monthly KPIs, budget-alert banner, income vs expenses and spending by category.*
+| Light | Dark |
+|---|---|
+| ![Dashboard, light theme](docs/screenshots/dashboard.png) | ![Dashboard, dark theme](docs/screenshots/dashboard-dark.png) |
 
-![Natural-language assistant](docs/screenshots/assistant.png)
-*Ask: a plain-English question answered with validated, read-only SQL, a chart and the result table.*
+*Dashboard: monthly KPIs, income vs expenses and spending by category, in the white/green light theme and the
+true-black dark theme (toggle in the header, follows the OS setting by default).*
+
+<img src="docs/screenshots/dashboard-mobile.png" alt="Dashboard on a 390 px wide phone" width="260">
+
+*Mobile (390 x 844).*
 
 ![Forecast](docs/screenshots/forecast.png)
-*Forecast: 12 months of history plus a 3-month ETS forecast with a shaded 80 % confidence band.*
+*Forecast: history plus a 3-month forecast with a shaded 80 % confidence band.*
 
 ![Anomalies](docs/screenshots/anomalies.png)
 *Anomalies: Isolation Forest flags, each with plain-English reasons.*
 
+![Transactions](docs/screenshots/transactions.png)
+*Transactions: ML category with confidence; every correction becomes a merchant rule.*
+
 ![Budgets](docs/screenshots/budgets.png)
-*Budgets: progress bars that turn amber at 80 % and red at 100 %.*
+*Budgets: per-category monthly limits with progress bars (amber at 80 %, red at 100 %).*
+
+![Sign in](docs/screenshots/login.png)
+*Sign in.*
+
+Earlier captures from the Docker stack (previous colour scheme):
+
+![Natural-language assistant](docs/screenshots/assistant.png)
+*Ask: a plain-English question answered with validated, read-only SQL, a chart and the result table.*
 
 ![CSV import column mapping](docs/screenshots/import-mapping.png)
 *Import: auto-suggested column mapping (debit/credit columns, dd/MM/yyyy dates) for a bank CSV export.*
-
-![Dashboard in dark mode](docs/screenshots/dashboard-dark.png)
-*Dark mode.*
 
 ## Local setup
 

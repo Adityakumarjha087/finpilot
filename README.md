@@ -1,5 +1,7 @@
 # FinPilot: AI Personal Finance Manager
 
+**Live:** https://finpilot-chi-cyan.vercel.app
+
 FinPilot imports bank statements (CSV/Excel), auto-categorises every transaction with an ML model that learns
 from your corrections, tracks budgets, forecasts the next three months of spending with confidence intervals,
 flags unusual transactions with plain-English explanations, finds subscriptions, plans savings goals, and

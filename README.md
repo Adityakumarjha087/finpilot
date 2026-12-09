@@ -46,6 +46,9 @@ The sign-in page does not show credentials; use these seeded accounts (synthetic
 
 ## Architecture
 
+A detailed walkthrough (request flow, components, data model, deployment, env vars) is in
+[`WORKFLOW.md`](WORKFLOW.md).
+
 ```mermaid
 flowchart LR
     U[Browser - React SPA] -->|HTTPS /api| N[nginx :20800<br/>static SPA + reverse proxy]

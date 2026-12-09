@@ -24,12 +24,18 @@ describe("<LoginPage>", () => {
     expect(apiMock.auth.login).not.toHaveBeenCalled();
   });
 
-  it("fills demo credentials, signs in and stores tokens", async () => {
+  it("does not reveal demo credentials", () => {
+    renderWithProviders(<LoginPage />, { route: "/login", path: "/login", extraRoutes: home });
+    expect(screen.queryByTestId("demo-hint")).not.toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent("DemoPass123!");
+  });
+
+  it("signs in and stores tokens", async () => {
     const user = userEvent.setup();
     apiMock.auth.login.mockResolvedValue({ mfaRequired: false, accessToken: "AT", refreshToken: "RT", expiresIn: 900, user: demoUser });
     renderWithProviders(<LoginPage />, { route: "/login", path: "/login", extraRoutes: home });
-    expect(screen.getByTestId("demo-hint")).toHaveTextContent("demo@finpilot.dev");
-    await user.click(screen.getByRole("button", { name: "Fill in" }));
+    await user.type(screen.getByLabelText("Email"), "demo@finpilot.dev");
+    await user.type(screen.getByLabelText("Password"), "DemoPass123!");
     await user.click(screen.getByRole("button", { name: "Sign in" }));
     expect(await screen.findByRole("heading", { name: "Home page" })).toBeInTheDocument();
     expect(apiMock.auth.login).toHaveBeenCalledWith("demo@finpilot.dev", "DemoPass123!");

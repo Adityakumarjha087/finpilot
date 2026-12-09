@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { Info, Loader2, ShieldCheck } from "lucide-react";
+import { Loader2, ShieldCheck } from "lucide-react";
 import { z } from "zod";
 import { AuthLayout } from "./auth-layout";
 import { Alert } from "@/components/ui/alert";
@@ -10,9 +10,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { errorMessage } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth";
-
-export const DEMO_EMAIL = "demo@finpilot.dev";
-export const DEMO_PASSWORD = "DemoPass123!";
 
 const loginSchema = z.object({
   email: z.email("Enter a valid email address"),
@@ -176,24 +173,6 @@ export function LoginPage() {
               {busy && <Loader2 className="animate-spin" />} Sign in
             </Button>
           </form>
-          <div className="mt-4 flex gap-2 rounded-md border border-dashed bg-muted/40 p-3 text-xs text-muted-foreground" data-testid="demo-hint">
-            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-            <div>
-              Demo account: <code className="font-mono text-foreground">{DEMO_EMAIL}</code> /{" "}
-              <code className="font-mono text-foreground">{DEMO_PASSWORD}</code>
-              <Button
-                variant="link"
-                size="sm"
-                className="h-auto px-1 py-0 text-xs"
-                onClick={() => {
-                  setEmail(DEMO_EMAIL);
-                  setPassword(DEMO_PASSWORD);
-                }}
-              >
-                Fill in
-              </Button>
-            </div>
-          </div>
         </CardContent>
       </Card>
       <p className="mt-4 text-center text-sm text-muted-foreground">
